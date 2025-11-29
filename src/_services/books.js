@@ -1,0 +1,58 @@
+import API from "../_api";
+
+export const getBooks = async () => {
+  const { data } = await API.get("/books");
+  return data.data;
+};
+
+export const showBook = async (id) => {
+  try {
+    const { data } = await API.get(`/books/${id}`);
+    return data.data;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
+export const createBook = async (data) => {
+  try {
+    const response = await API.post("/books", data, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const updateBook = async (id, data) => {
+  try {
+    const response = await API.post(`books/${id}`, data, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
+export const deleteBook = async (id) => {
+  try {
+    const { message } = await API.delete(`books/${id}`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+    return message.message;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
